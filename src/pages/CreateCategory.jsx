@@ -53,7 +53,7 @@ const CreateCategory = () => {
       onFinishFailed={onFinishFailed}
       autoComplete="off"
     >
-      <Toaster />
+      <Toaster position="bottom-center" />
 
 
       <Form.Item
@@ -69,7 +69,7 @@ const CreateCategory = () => {
 
       <Form.Item label={null}>
         <Button type="primary" htmlType="submit">
-          Create
+          Create Category
         </Button>
       </Form.Item>
      

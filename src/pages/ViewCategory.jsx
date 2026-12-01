@@ -9,40 +9,40 @@ const ViewCategory = () => {
   const [editForm] = Form.useForm()
 
   const handleDelete = async (category) => {
-     const response = await axios.delete(`http://localhost:5000/api/v1/product/deletecategory?id=${category.id}`)
-      if (response.data.success === "Category Deleted") {
-        setAllCategory(current => current.filter(item => item.id !== category.id))
-        toast.success("Category Deleted")
-      }
-    
+    const response = await axios.delete(`http://localhost:5000/api/v1/product/deletecategory?id=${category.id}`)
+    if (response.data.success === "Category Deleted") {
+      setAllCategory(current => current.filter(item => item.id !== category.id))
+      toast.success("Category Deleted")
+    }
+
   }
 
   const handleEdit = async values => {
-     const response = await axios.put('http://localhost:5000/api/v1/product/editcategory', {
-        id: editingCategory.id,
-        categoryname: values.categoryname,
-      })
+    const response = await axios.put('http://localhost:5000/api/v1/product/editcategory', {
+      id: editingCategory.id,
+      categoryname: values.categoryname,
+    })
 
-      if (response.data.success === "Category Updated") {
-        setAllCategory(current => current.map(category =>
-          category.id === editingCategory.id
-            ? { ...category, categoryname: response.data.category.categoryname }
-            : category
-        ))
-        setEditingCategory(null)
-        editForm.resetFields()
-        toast.success("Category Updated")
-      }
-    
-  
-   
+    if (response.data.success === "Category Updated") {
+      setAllCategory(current => current.map(category =>
+        category.id === editingCategory.id
+          ? { ...category, categoryname: response.data.category.categoryname }
+          : category
+      ))
+      setEditingCategory(null)
+      editForm.resetFields()
+      toast.success("Category Updated")
+    }
+
+
+
   }
 
   const columns = [
     {
       title: 'Serial',
       dataIndex: 'serial',
-      render: (item,array,index) => <a>{index+1}</a>,
+      render: (item, array, index) => <a>{index + 1}</a>,
     },
     {
       title: 'Category Name',
@@ -67,13 +67,14 @@ const ViewCategory = () => {
 
   useEffect(() => {
     async function loadCategories() {
-      
-        const response = await axios.get("http://localhost:5000/api/v1/product/viewcategory")
-        setAllCategory(response.data.map(item => ({
-          id: item._id,
-          categoryname: item.categoryname,
-        })))
-      
+
+      const response = await axios.get("http://localhost:5000/api/v1/product/viewcategory")
+      setAllCategory(response.data.map(item => ({
+        id: item._id,
+        categoryname: item.categoryname,
+        categoryowerid:item.categoryowerid
+      })))
+
     }
 
     loadCategories()
@@ -107,7 +108,7 @@ const ViewCategory = () => {
           </Form.Item>
         </Form>
       </Modal>
-        <Toaster />
+     <Toaster position="bottom-center" />
     </div>
   )
 }
