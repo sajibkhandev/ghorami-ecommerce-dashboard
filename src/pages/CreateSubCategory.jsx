@@ -86,6 +86,7 @@ const onSearch = value => {
       autoComplete="off"
     >
       <Toaster position="bottom-center" />
+       <h2 className='text-center text-3xl font-bold pt-2 pb-8'>Create SubCategory</h2>
 
 
       <Form.Item
