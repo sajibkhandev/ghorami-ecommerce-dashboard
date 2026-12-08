@@ -12,21 +12,29 @@ const CreateProduct = () => {
     let dispatch=useDispatch()
     let user = useSelector(state=>state.userinfo.value)
     let [slug,setSlug]=useState('')
+    let [image,setImage]=useState('')
     
     
    
     
   let navigate = useNavigate()
   const onFinish = async values => {
+   
+    
     let data = await axios.post('http://localhost:5000/api/v1/product/createproduct',
       {
         name: values.name,
         descripation:values.descripation,
-        image:values.image,
+        image:image,
         regularprice:values.regularprice,
         saleprice:values.saleprice,
         slug:slugify(slug)
       },
+      {
+        headers:{
+          "Content-Type":"multipart/form-data"
+        }
+      }
 
     )
    
@@ -47,9 +55,14 @@ const CreateProduct = () => {
   const onFinishFailed = errorInfo => {
     console.log('Failed:', errorInfo);
   };
+  const handleImage=(e)=>{
+    setImage(e.target.files[0]);
+    
+  }
 
   return (
      <Form
+      
       form={form}
       name="basic"
       labelCol={{ span: 8 }}
@@ -78,12 +91,14 @@ const CreateProduct = () => {
         rules={[{ required: true, message: 'Please input Product Descripation!' }]}>
         <Input />
       </Form.Item>
+
       <Form.Item
         label="Image"
         name="image"
         rules={[{ required: true, message: 'Please input Product Image!' }]}>
-        <Input type="file"/>
-      </Form.Item>
+        <Input onChange={handleImage} type="file"/>
+      </Form.Item> 
+
       <Form.Item
         label="Regular Price"
         name="regularprice"
